@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexonix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Nexonix</h1>
+  <p class="lead">A calm graphite desktop on Debian and GNOME. The system, theme, icons and apps are designed as one piece.</p>
+  <p>Nexonix is an early, one-person project. There is no stable release yet.</p>
+
+  <h2>Apps</h2>
+  <ul class="apps">
+    <li><strong>Nexonix Welcome</strong><span>First-run app: greeting, dark or light theme, system version.</span></li>
+    <li><strong>Nexonix Clipboard</strong><span>Clipboard history popup, like Win+V. Linux and Windows. Not in the package repository yet.</span></li>
+  </ul>
+
+  <h2>Package repository</h2>
+  <p>Nexonix packages are served as a signed APT repository for Debian 13.</p>
+<pre>sudo wget -O /usr/share/keyrings/nexonix-archive-keyring.gpg @SITE_URL@/nexonix-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/nexonix-archive-keyring.gpg] @SITE_URL@/apt trixie main" | sudo tee /etc/apt/sources.list.d/nexonix.list
+sudo apt update
+sudo apt install nexonix-welcome</pre>
+  <p class="note">The apps depend on <code>nexonix-branding</code>, which ships with Nexonix Linux and is not in this repository yet, so installing them on plain Debian does not work for now.</p>
+
+  <footer>Source code lives in the Nexonix repositories on GitHub.</footer>
+</main>
+</body>
+</html>

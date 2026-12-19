@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --bg: #111513;
+  --row: #1a1e1c;
+  --border: #484d4a;
+  --muted: #8a918d;
+  --text: #e6eae7;
+  --accent: #3df27a;
+  font: 17px/1.6 system-ui, sans-serif;
+}
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.3rem; margin: 3.5rem 0 1rem; }
+p { max-width: 38rem; }
+.lead { font-size: 1.25rem; color: var(--muted); }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+ul.apps { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+ul.apps li { background: var(--row); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
+ul.apps strong { display: block; }
+ul.apps span { color: var(--muted); }
+pre { background: var(--row); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; overflow-x: auto; font-size: .9rem; }
+.note { color: var(--muted); font-size: .95rem; }
+footer { margin-top: 5rem; color: var(--muted); font-size: .9rem; }
