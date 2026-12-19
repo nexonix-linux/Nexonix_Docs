@@ -19,7 +19,7 @@ One public place for Nexonix: a small website and a signed APT repository, both 
 - Plain HTML and CSS, no generator, until there is a second page.
 - `reprepro` builds the repository; the signing key has no passphrase and lives only in the secret `GPG_PRIVATE_KEY`.
 - The site is deployed as a Pages artifact built in the workflow, so no binaries are stored in git.
-- The repository URL is baked into every ISO, so it must not change: decide the owner (user or organisation) and repository name before the first public ISO.
+- The repository URL is baked into every ISO, so it must not change: it is `https://nexonix-linux.github.io/Nexonix_Docs/` (organisation `nexonix-linux`).
 
 ## Current state
 Scripts and the page exist; the build was tested locally with a throwaway key and the `.deb` files of Nexonix_Linux. Nothing has run on GitHub yet.

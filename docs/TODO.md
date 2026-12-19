@@ -8,7 +8,7 @@ Steps only the owner can do come first.
 - [ ] Settings > Pages > Source: GitHub Actions.
 - [ ] Create a signing key without a passphrase and store the private part as the secret `GPG_PRIVATE_KEY` (Settings > Secrets and variables > Actions). Keep a backup of the key outside GitHub: without it, installed systems cannot trust new packages.
   `gpg --batch --passphrase '' --quick-generate-key "Nexonix Linux Archive <nobody@nexonix.invalid>" rsa4096 sign never` then `gpg --armor --export-secret-keys`
-- [ ] Decide the owner of the repositories (user or organisation) before the first public ISO: the Pages URL is part of every ISO.
+- [x] Owner of the repositories: the organisation `nexonix-linux`, so the site is `https://nexonix-linux.github.io/Nexonix_Docs/`.
 - [ ] Push a release of Nexonix_Welcome (merge `dev` into `main`; the pipeline tags and publishes `v0.1.0`).
 
 ## feat: publish packages
@@ -19,7 +19,7 @@ Steps only the owner can do come first.
   - Check: `sudo apt update && apt policy nexonix-welcome` on the VM
 
 - [ ] feat: add Nexonix Clipboard to the repository
-  - Do: give Nexonix_Clipboard the standard release pipeline (`ci` skill) so its release has a `.deb`; add `NikitaBerezhnyj/Nexonix_Clipboard` to `apps.txt`; update the page text.
+  - Do: give Nexonix_Clipboard the standard release pipeline (`ci` skill) so its release has a `.deb`; add `nexonix-linux/Nexonix_Clipboard` to `apps.txt`; update the page text.
   - Done when: `apt install nexonix-clipboard` works.
   - Check: same as above
 
