@@ -88,7 +88,7 @@
                   its icon.</p>
               </div>
               <div class="state yes">In the APT repository
-                <small>Needs nexonix-branding from Nexonix Linux; not installable on plain Debian yet.</small>
+                <small>Pulls in nexonix-branding, which rebrands the system: meant for Nexonix Linux, not plain Debian.</small>
                 <a href="https://github.com/nexonix-linux/Nexonix_Welcome">Repository</a>
               </div>
             </li>
@@ -97,7 +97,7 @@
               <div>
                 <h3>Nexonix Photos</h3>
                 <p>A photo viewer and a date-grouped library. Opens JPEG, PNG, WebP, HEIC, AVIF and more, and browses
-                  your chosen folders by day. Read-only, with no network access.</p>
+                  your chosen folders by day. Read-only, with no network access. It is the default image viewer of Nexonix Linux.</p>
               </div>
               <div class="state yes">In the APT repository
                 <a href="https://github.com/nexonix-linux/Nexonix_Photo">Repository</a>
@@ -130,7 +130,9 @@
         <div class="body">
           <p>A Debian-based GNOME distribution built by one person for daily use on their own AMD and NVIDIA machines.
             It follows Debian stable and takes its updates straight from Debian, so what Nexonix adds stays small:
-            branding, desktop defaults and a few first-party apps, all shipped as <code>.deb</code> packages.</p>
+            branding, desktop defaults and a few first-party apps, all shipped as <code>.deb</code> packages.
+          The system packages are released apart from the install image, so an installed system gets them with a
+          normal <code>apt upgrade</code>.</p>
           <dl class="spec gap">
             <dt>Base</dt>
             <dd>Debian 13 &ldquo;trixie&rdquo;</dd>
@@ -165,9 +167,10 @@
 <span>echo "deb [signed-by=/usr/share/keyrings/nexonix-archive-keyring.gpg] @SITE_URL@/apt trixie main" | sudo tee /etc/apt/sources.list.d/nexonix.list</span>
 <span>sudo apt update</span>
 <span>sudo apt install nexonix-photos</span></pre>
-          <p class="note">Nexonix Welcome depends on <code>nexonix-branding</code>, which ships with Nexonix Linux and
-            is not in this repository yet, so it does not install on plain Debian for now. Nexonix Photos needs only
-            Debian libraries.</p>
+          <p class="note">Nexonix Welcome depends on <code>nexonix-branding</code>, which replaces the system name, boot
+            artwork and login logo, so install it only on Nexonix Linux. Nexonix Photos needs only Debian libraries.
+            The repository also holds the system packages <code>nexonix-branding</code>, <code>nexonix-desktop</code>,
+            <code>nexonix-desktop-settings</code>, <code>nexonix-theme</code> and <code>nexonix-archive-keyring</code>.</p>
         </div>
       </div>
     </section>
@@ -280,6 +283,18 @@
                 <p>The distribution: live-build configuration, branding, desktop defaults and installer settings.</p>
               </div>
               <div class="state">No release yet</div>
+            </li>
+            <li>
+              <span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true">
+                  <rect x="14" y="14" width="36" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="3" />
+                  <rect x="25" y="25" width="14" height="14" rx="3" fill="currentColor" />
+                </svg></span>
+              <div>
+                <h3><a href="https://github.com/nexonix-linux/Nexonix_Core">Nexonix_Core</a></h3>
+                <p>The system packages: branding, desktop defaults and the repository key, released on their own.</p>
+              </div>
+              <div class="state yes"><a href="https://github.com/nexonix-linux/Nexonix_Core/releases/latest">Latest
+                  release</a></div>
             </li>
             <li>
               <span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true">
