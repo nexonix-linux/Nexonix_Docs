@@ -3,31 +3,255 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Nexonix is a Debian-based GNOME desktop where the system, theme, icons and apps are designed as one piece.">
   <title>Nexonix</title>
+  <link rel="icon" href="icons/nexonix-linux.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Nexonix</h1>
-  <p class="lead">A calm graphite desktop on Debian and GNOME. The system, theme, icons and apps are designed as one piece.</p>
-  <p>Nexonix is an early, one-person project. There is no stable release yet.</p>
+<div class="strip">
+  <div class="sheet">
+    <a class="brand" href="#top"><img src="icons/nexonix-linux.svg" alt="">Nexonix</a>
+    <nav aria-label="Page">
+      <a href="#apps">Apps</a>
+      <a href="#linux">Nexonix Linux</a>
+      <a href="#install">Install</a>
+      <a href="#repositories">Repositories</a>
+      <a href="#theme">Theme</a>
+    </nav>
+  </div>
+</div>
 
-  <h2>Apps</h2>
-  <ul class="apps">
-    <li><strong>Nexonix Welcome</strong><span>First-run app: greeting, dark or light theme, system version.</span></li>
-    <li><strong>Nexonix Photos</strong><span>Photo viewer and date-grouped library. Opens JPEG, PNG, WebP, HEIC, AVIF and more; browses your folders by day. GTK 4 and libadwaita.</span></li>
-    <li><strong>Nexonix Clipboard</strong><span>Clipboard history popup, like Win+V. Linux and Windows. Not in the package repository yet.</span></li>
-  </ul>
+<main id="top">
+  <div class="sheet cover">
+    <div class="cover-text">
+      <h1>Nexonix</h1>
+      <p class="lead">A Debian-based GNOME desktop where the system, theme, icons and apps are designed as one piece.</p>
+      <div class="actions">
+        <a class="btn fill" href="#repositories">Repositories</a>
+        <a class="btn" href="#install">Install an app</a>
+      </div>
+      <p class="fine">An early project by one person. There is no stable release yet.</p>
+    </div>
+    <figure class="cover-plate">
+      <svg class="drawing" viewBox="-12 -24 320 320" role="img" aria-labelledby="mark-title">
+      <title id="mark-title">The Nexonix mark with its dimensions: a 256 unit square, two stems 28 wide and 128 high, 72 units from each side, corner radius 56.</title>
+      <image href="icons/nexonix-linux.svg" width="256" height="256"/>
+      <line class="g" x1="72" y1="-8" x2="72" y2="264"/>
+      <line class="g" x1="100" y1="-8" x2="100" y2="264"/>
+      <line class="g" x1="156" y1="-8" x2="156" y2="264"/>
+      <line class="g" x1="184" y1="-8" x2="184" y2="264"/>
+      <line class="g" x1="-8" y1="64" x2="264" y2="64"/>
+      <line class="g" x1="-8" y1="192" x2="264" y2="192"/>
+      <circle class="g" cx="58" cy="58" r="56"/>
+      <path class="a" pathLength="1" d="M52 58h12M58 52v12"/>
+      <path class="d" pathLength="1" d="M0 -12V-4M256 -12V-4M0 -8H256"/>
+      <text x="128" y="-15" text-anchor="middle">256</text>
+      <path class="d" pathLength="1" d="M0 266V278M72 266V278M100 266V278M156 266V278M184 266V278M256 266V278M0 272H256"/>
+      <text x="36.0" y="290" text-anchor="middle">72</text>
+      <text x="86.0" y="290" text-anchor="middle">28</text>
+      <text x="128.0" y="290" text-anchor="middle">56</text>
+      <text x="170.0" y="290" text-anchor="middle">28</text>
+      <text x="220.0" y="290" text-anchor="middle">72</text>
+      <path class="d" pathLength="1" d="M266 0H278M266 64H278M266 192H278M266 256H278M272 0V256"/>
+      <text x="282" y="35.5" text-anchor="start">64</text>
+      <text x="282" y="131.5" text-anchor="start">128</text>
+      <text x="282" y="227.5" text-anchor="start">64</text>
+      <text class="a" x="68" y="44" text-anchor="start">R56</text>
+      </svg>
+      <figcaption>The mark, drawn from its own file: a 256 unit field, stems 28 wide and 128 high, corner radius 56.</figcaption>
+    </figure>
+  </div>
 
-  <h2>Package repository</h2>
-  <p>Nexonix packages are served as a signed APT repository for Debian 13.</p>
-<pre>sudo wget -O /usr/share/keyrings/nexonix-archive-keyring.gpg @SITE_URL@/nexonix-archive-keyring.gpg
-echo "deb [signed-by=/usr/share/keyrings/nexonix-archive-keyring.gpg] @SITE_URL@/apt trixie main" | sudo tee /etc/apt/sources.list.d/nexonix.list
-sudo apt update
-sudo apt install nexonix-photos</pre>
-  <p class="note">Nexonix Welcome depends on <code>nexonix-branding</code>, which ships with Nexonix Linux and is not in this repository yet, so it does not install on plain Debian for now. Nexonix Photos needs only Debian libraries.</p>
+  <section class="plate" id="apps">
+    <div class="sheet">
+    <header>
+      <h2>Apps</h2>
+      <p class="cap">First-party apps that share the theme and the icon language.</p>
+    </header>
+    <div class="body">
+      <ul class="rows">
+        <li>
+          <span class="tile"><img src="icons/nexonix-welcome.svg" alt="" width="64" height="64"></span>
+          <div>
+            <h3>Nexonix Welcome</h3>
+            <p>First-run app: a greeting, dark or light theme, and the system version. It shares the Nexonix mark as its icon.</p>
+          </div>
+          <div class="state yes">In the APT repository
+            <small>Needs nexonix-branding from Nexonix Linux; not installable on plain Debian yet.</small>
+            <a href="https://github.com/nexonix-linux/Nexonix_Welcome">Repository</a>
+          </div>
+        </li>
+        <li>
+          <span class="tile"><img src="icons/nexonix-photos.svg" alt="" width="64" height="64"></span>
+          <div>
+            <h3>Nexonix Photos</h3>
+            <p>A photo viewer and a date-grouped library. Opens JPEG, PNG, WebP, HEIC, AVIF and more, and browses your chosen folders by day. Read-only, with no network access.</p>
+          </div>
+          <div class="state yes">In the APT repository
+            <a href="https://github.com/nexonix-linux/Nexonix_Photo">Repository</a>
+          </div>
+        </li>
+        <li>
+          <span class="tile"><img src="icons/nexonix-clipboard.svg" alt="" width="64" height="64"></span>
+          <div>
+            <h3>Nexonix Clipboard</h3>
+            <p>Clipboard history in a popup, like Win+V, for Linux and Windows. Text, images, files and HTML, with pinning and search.</p>
+          </div>
+          <div class="state">Not in the APT repository yet
+            <small>Runs on Windows. The GNOME Wayland session needs a shell extension that is planned, not written.</small>
+            <a href="https://github.com/nexonix-linux/Nexonix_Clipboard">Repository</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+    </div>
+  </section>
 
-  <footer>Source code lives in the Nexonix repositories on GitHub.</footer>
+  <section class="plate" id="linux">
+    <div class="sheet">
+    <header>
+      <h2>Nexonix Linux</h2>
+      <p class="cap">The base system, kept small on purpose.</p>
+    </header>
+    <div class="body">
+      <p>A Debian-based GNOME distribution built by one person for daily use on their own AMD and NVIDIA machines. It follows Debian stable and takes its updates straight from Debian, so what Nexonix adds stays small: branding, desktop defaults and a few first-party apps, all shipped as <code>.deb</code> packages.</p>
+      <dl class="spec gap">
+        <dt>Base</dt><dd>Debian 13 &ldquo;trixie&rdquo;</dd>
+        <dt>Desktop</dt><dd>GNOME on Wayland</dd>
+        <dt>Image build</dt><dd>live-build</dd>
+        <dt>Installer</dt><dd>Calamares</dd>
+        <dt>Packages</dt><dd>a signed APT repository, below</dd>
+      </dl>
+      <div class="empty">
+        <h3>Install image: not published yet</h3>
+        <p>There is no ISO to download. When one exists, it will be linked here.</p>
+      </div>
+      <p class="note"><a href="https://github.com/nexonix-linux/Nexonix_Linux">Nexonix_Linux on GitHub</a></p>
+    </div>
+    </div>
+  </section>
+
+  <section class="plate" id="install">
+    <div class="sheet">
+    <header>
+      <h2>Install an app</h2>
+      <p class="cap">A signed APT repository for Debian 13: suite <code>trixie</code>, component <code>main</code>, <code>amd64</code>.</p>
+    </header>
+    <div class="body">
+      <p>Add the key and the source once, then install packages like any other.</p>
+<pre tabindex="0" aria-label="Commands to add the APT repository"><span>sudo wget -O /usr/share/keyrings/nexonix-archive-keyring.gpg @SITE_URL@/nexonix-archive-keyring.gpg</span>
+<span>echo "deb [signed-by=/usr/share/keyrings/nexonix-archive-keyring.gpg] @SITE_URL@/apt trixie main" | sudo tee /etc/apt/sources.list.d/nexonix.list</span>
+<span>sudo apt update</span>
+<span>sudo apt install nexonix-photos</span></pre>
+      <p class="note">Nexonix Welcome depends on <code>nexonix-branding</code>, which ships with Nexonix Linux and is not in this repository yet, so it does not install on plain Debian for now. Nexonix Photos needs only Debian libraries.</p>
+    </div>
+    </div>
+  </section>
+
+  <section class="plate" id="repositories">
+    <div class="sheet">
+    <header>
+      <h2>Repositories</h2>
+      <p class="cap">All source lives in the <a href="https://github.com/nexonix-linux">nexonix-linux</a> organisation on GitHub.</p>
+    </header>
+    <div class="body">
+      <ul class="rows repos">
+        <li>
+          <span class="tile"><img src="icons/nexonix-linux.svg" alt="" width="64" height="64"></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Linux">Nexonix_Linux</a></h3><p>The distribution: live-build configuration, branding, desktop defaults and installer settings.</p></div>
+          <div class="state">No release yet</div>
+        </li>
+        <li>
+          <span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="12.8" height="64" x="0" fill="#0e0f10"/><rect width="12.8" height="64" x="12.8" fill="#292b2e"/><rect width="12.8" height="64" x="25.6" fill="#8e9397"/><rect width="12.8" height="64" x="38.4" fill="#ebedee"/><rect width="12.8" height="64" x="51.2" fill="#5ed99e"/></svg></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Theme">Nexonix_Theme</a></h3><p>The GNOME theme, generated from one token file.</p></div>
+          <div class="state yes"><a href="https://github.com/nexonix-linux/Nexonix_Theme/releases/latest">Latest release</a></div>
+        </li>
+        <li>
+          <span class="tile"><img src="icons/nexonix-welcome.svg" alt="" width="64" height="64"></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Welcome">Nexonix_Welcome</a></h3><p>The first-run welcome app, in GTK 4 and libadwaita.</p></div>
+          <div class="state yes"><a href="https://github.com/nexonix-linux/Nexonix_Welcome/releases/latest">Latest release</a></div>
+        </li>
+        <li>
+          <span class="tile"><img src="icons/nexonix-photos.svg" alt="" width="64" height="64"></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Photo">Nexonix_Photo</a></h3><p>The photo viewer and library, in Rust, GTK 4 and libadwaita.</p></div>
+          <div class="state yes"><a href="https://github.com/nexonix-linux/Nexonix_Photo/releases/latest">Latest release</a></div>
+        </li>
+        <li>
+          <span class="tile"><img src="icons/nexonix-clipboard.svg" alt="" width="64" height="64"></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Clipboard">Nexonix_Clipboard</a></h3><p>Clipboard history for Linux and Windows, built with Tauri 2.</p></div>
+          <div class="state yes"><a href="https://github.com/nexonix-linux/Nexonix_Clipboard/releases/latest">Latest release</a></div>
+        </li>
+        <li>
+          <span class="tile"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 14h24M20 26h24M20 38h24M20 50h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+          <div><h3><a href="https://github.com/nexonix-linux/Nexonix_Docs">Nexonix_Docs</a></h3><p>This page and the signed APT repository.</p></div>
+          <div class="state">No release yet</div>
+        </li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="plate" id="theme">
+    <div class="sheet">
+      <header>
+        <h2>Theme</h2>
+        <p class="cap">One token file drives every surface. This page uses the same values.</p>
+      </header>
+      <div class="body">
+        <p>Nexonix Theme is generated from a single set of colour tokens. A build script turns them into libadwaita colour overrides, GTK 3 colours, dark and light GNOME Shell stylesheets and the GNOME Terminal palette, so a colour is changed in one place.</p>
+        <p>Dark graphite is the default: near-black neutrals with no green tint and one green accent. The light variant follows the system colour scheme.</p>
+
+        <h3 class="sub">Tokens, dark and light</h3>
+        <ul class="chips">
+        <li class="chip"><i style="--c:#0e0f10;--l:#f5f6f6"></i><b>bg</b><span>#0e0f10</span><span>#f5f6f6</span></li>
+        <li class="chip"><i style="--c:#0a0b0c;--l:#ffffff"></i><b>view</b><span>#0a0b0c</span><span>#ffffff</span></li>
+        <li class="chip"><i style="--c:#161718;--l:#ffffff"></i><b>row</b><span>#161718</span><span>#ffffff</span></li>
+        <li class="chip"><i style="--c:#1e2022;--l:#eceeef"></i><b>hover</b><span>#1e2022</span><span>#eceeef</span></li>
+        <li class="chip"><i style="--c:#292b2e;--l:#e0e3e4"></i><b>surface</b><span>#292b2e</span><span>#e0e3e4</span></li>
+        <li class="chip"><i style="--c:#34373a;--l:#cfd3d5"></i><b>border</b><span>#34373a</span><span>#cfd3d5</span></li>
+        <li class="chip"><i style="--c:#8e9397;--l:#5e6468"></i><b>muted</b><span>#8e9397</span><span>#5e6468</span></li>
+        <li class="chip"><i style="--c:#ebedee;--l:#101213"></i><b>text</b><span>#ebedee</span><span>#101213</span></li>
+        <li class="chip"><i style="--c:#5ed99e;--l:#00693a"></i><b>accent</b><span>#5ed99e</span><span>#00693a</span></li>
+        <li class="chip"><i style="--c:#3fbf86;--l:#0a7c47"></i><b>accent-bg</b><span>#3fbf86</span><span>#0a7c47</span></li>
+        <li class="chip"><i style="--c:#06100b;--l:#ffffff"></i><b>on-accent</b><span>#06100b</span><span>#ffffff</span></li>
+        <li class="chip"><i style="--c:#ff7a7a;--l:#b3261e"></i><b>danger</b><span>#ff7a7a</span><span>#b3261e</span></li>
+        <li class="chip"><i style="--c:#c8433e;--l:#b3261e"></i><b>danger-bg</b><span>#c8433e</span><span>#b3261e</span></li>
+        <li class="chip"><i style="--c:#e2b36b;--l:#8a5a00"></i><b>warning</b><span>#e2b36b</span><span>#8a5a00</span></li>
+        </ul>
+        <p class="note">Each chip shows dark on the left and light on the right, with the two values below it.</p>
+
+        <h3 class="sub">Contrast on the background colour</h3>
+        <table>
+          <thead><tr><th scope="col">Colour</th><th scope="col">Dark</th><th scope="col">Light</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">text</th><td class="num">16:1</td><td class="num">17:1</td></tr>
+            <tr><th scope="row">muted</th><td class="num">6.2:1</td><td class="num">5.5:1</td></tr>
+            <tr><th scope="row">accent</th><td class="num">10.9:1</td><td class="num">6.3:1</td></tr>
+          </tbody>
+        </table>
+
+        <h3 class="sub">Where it lands</h3>
+        <dl class="spec">
+          <dt>libadwaita apps</dt><dd>named-colour overrides in <code>gtk-4.0</code>, dark and light</dd>
+          <dt>GTK 3 apps</dt><dd>the same colours in <code>gtk-3.0</code></dd>
+          <dt>GNOME Shell</dt><dd>the themes <code>Nexonix</code> and <code>Nexonix-Light</code>, switched with the colour scheme</dd>
+          <dt>GNOME Terminal</dt><dd>size and colours through a GSettings override</dd>
+          <dt>Not touched</dt><dd>the GDM login screen</dd>
+        </dl>
+        <p class="note"><a href="https://github.com/nexonix-linux/Nexonix_Theme">Nexonix_Theme on GitHub</a></p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="sheet">
+    <span>Nexonix is based on Debian and is not affiliated with it.</span>
+    <span>Set in Archivo, <a href="fonts/OFL.txt">SIL Open Font License</a>.</span>
+  </div>
+</footer>
 </body>
 </html>
