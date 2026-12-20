@@ -15,6 +15,7 @@
   <h2>Apps</h2>
   <ul class="apps">
     <li><strong>Nexonix Welcome</strong><span>First-run app: greeting, dark or light theme, system version.</span></li>
+    <li><strong>Nexonix Photos</strong><span>Photo viewer and date-grouped library. Opens JPEG, PNG, WebP, HEIC, AVIF and more; browses your folders by day. GTK 4 and libadwaita.</span></li>
     <li><strong>Nexonix Clipboard</strong><span>Clipboard history popup, like Win+V. Linux and Windows. Not in the package repository yet.</span></li>
   </ul>
 
@@ -23,8 +24,8 @@
 <pre>sudo wget -O /usr/share/keyrings/nexonix-archive-keyring.gpg @SITE_URL@/nexonix-archive-keyring.gpg
 echo "deb [signed-by=/usr/share/keyrings/nexonix-archive-keyring.gpg] @SITE_URL@/apt trixie main" | sudo tee /etc/apt/sources.list.d/nexonix.list
 sudo apt update
-sudo apt install nexonix-welcome</pre>
-  <p class="note">The apps depend on <code>nexonix-branding</code>, which ships with Nexonix Linux and is not in this repository yet, so installing them on plain Debian does not work for now.</p>
+sudo apt install nexonix-photos</pre>
+  <p class="note">Nexonix Welcome depends on <code>nexonix-branding</code>, which ships with Nexonix Linux and is not in this repository yet, so it does not install on plain Debian for now. Nexonix Photos needs only Debian libraries.</p>
 
   <footer>Source code lives in the Nexonix repositories on GitHub.</footer>
 </main>
