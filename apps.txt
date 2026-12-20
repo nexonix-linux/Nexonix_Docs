@@ -1,4 +1,5 @@
 nexonix-linux/Nexonix_Core
 nexonix-linux/Nexonix_Theme
+nexonix-linux/Nexonix_Icons
 nexonix-linux/Nexonix_Welcome
 nexonix-linux/Nexonix_Photo
