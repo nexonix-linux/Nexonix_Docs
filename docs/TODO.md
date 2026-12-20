@@ -19,6 +19,11 @@ Steps only the owner can do come first.
   - Check: `sudo apt update && apt policy nexonix-welcome` on the VM
   - Result: the workflow is green and the site, `InRelease` and the key are online; apt accepted the signature in an isolated test and the ISO installed `nexonix-welcome` from the repository. Installing on a running system is not tried yet.
 
+- [ ] feat: add Nexonix Photos to the repository
+  - Do: `nexonix-linux/Nexonix_Photo` is in `apps.txt` and the page lists it. Run the Pages workflow by hand (or merge `dev` into `main`) so the release `.deb` is published.
+  - Done when: `apt install nexonix-photos` works from the published repository.
+  - Check: `sudo apt update && apt policy nexonix-photos` on the VM
+
 - [ ] feat: add Nexonix Clipboard to the repository
   - Do: give Nexonix_Clipboard the standard release pipeline (`ci` skill) so its release has a `.deb`; add `nexonix-linux/Nexonix_Clipboard` to `apps.txt`; update the page text.
   - Done when: `apt install nexonix-clipboard` works.
