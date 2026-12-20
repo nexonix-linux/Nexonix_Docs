@@ -1,1 +1,2 @@
 nexonix-linux/Nexonix_Welcome
+nexonix-linux/Nexonix_Theme
